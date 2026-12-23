@@ -1,0 +1,50 @@
+[
+  {
+    "id": "auth",
+    "name": "Auth",
+    "host": "95.103.61.179",
+    "port": 25568,
+    "auto_query": true,
+    "version": "1.21.X – 1.21.11",
+    "description": "Zabezpečený prihlasovací a registračný uzol siete Velocity.",
+    "status": "Online",
+    "players": 0,
+    "max_players": 100
+  },
+  {
+    "id": "lobby",
+    "name": "Lobby",
+    "host": "95.103.61.179",
+    "port": 25566,
+    "auto_query": true,
+    "version": "1.21.X – 1.21.11",
+    "description": "Hlavný rozcestník siete s NPC portálmi a komunitným priestorom.",
+    "status": "Online",
+    "players": 0,
+    "max_players": 200
+  },
+  {
+    "id": "core",
+    "name": "CORE",
+    "host": "95.103.61.179",
+    "port": 25567,
+    "auto_query": true,
+    "version": "1.21.X – 1.21.11",
+    "description": "Hlavný CORE server siete Ortyxa Club s custom systémami.",
+    "status": "Online",
+    "players": 0,
+    "max_players": 150
+  },
+  {
+    "id": "smp",
+    "name": "SMP",
+    "host": "95.103.61.179",
+    "port": 25569,
+    "auto_query": true,
+    "version": "1.21.X – 1.21.11",
+    "description": "Survival Multiplayer s ekonomikou, claimami a eventami.",
+    "status": "Online",
+    "players": 0,
+    "max_players": 150
+  }
+]

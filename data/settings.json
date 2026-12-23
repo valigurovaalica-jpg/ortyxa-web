@@ -1,0 +1,46 @@
+{
+  "site_name": "ORTYXA CLUB",
+  "version": "1.21.X – 1.21.11",
+  "ip_primary": "play.ortyxa.eu",
+  "ip_secondary": "mc.ortyxa.eu",
+  "discord_url": "https://discord.gg/Kq5s2k7yWF",
+  "default_lang": "sk",
+  "auto_translate_sk_cz": true,
+  "proxy_name": "Velocity Proxy",
+  "proxy_host": "95.103.61.179",
+  "proxy_port": 25565,
+  "proxy_auto_query": true,
+  "proxy_maintenance": false,
+  "proxy_maintenance_text": "Údržba server je momentálne nedostupny",
+  "proxy_manual_status": "Online",
+  "proxy_manual_players": 0,
+  "proxy_manual_max": 500,
+  "hero_badge": "Velocity Network • Verzia 1.21.X – 1.21.11",
+  "hero_title": "Vitajte na",
+  "hero_highlight": "Ortyxa Club",
+  "hero_subtitle": "Moderný Minecraft network postavený na Velocity proxy so servermi Auth, Lobby, CORE a SMP.",
+  "store_enabled": false,
+  "store_title": "Obchod & VIP",
+  "store_subtitle": "Podpor chod siete Ortyxa Club a získaj exkluzívne výhody na SMP a CORE.",
+  "store_items": [
+    {
+      "id": 1,
+      "name": "VIP",
+      "price": "5 €",
+      "perks": "Farebný nick, 3x /sethome, špeciálny kit na SMP"
+    },
+    {
+      "id": 2,
+      "name": "VIP+",
+      "price": "10 €",
+      "perks": "Všetky výhody VIP, /fly v Lobby, 6x /sethome, bonusy na CORE"
+    },
+    {
+      "id": 3,
+      "name": "ORTYXA+",
+      "price": "20 €",
+      "perks": "Maximálne výhody na celej sieti + exkluzívna rola na Discorde"
+    }
+  ],
+  "footer_text": "© 2026 ORTYXA CLUB (ortyxa.eu) • Velocity Network (Auth / Lobby / CORE / SMP) • 1.21.X – 1.21.11"
+}

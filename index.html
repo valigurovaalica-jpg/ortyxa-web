@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORTYXA CLUB — Velocity Network</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body class="user-dark">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name" id="navSiteName">ORTYXA CLUB</span>
+        <span class="version-badge" id="navVersion">1.21.X – 1.21.11</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#servers" id="navServers">Proxy & Servery</a>
+        <a href="#team" id="navTeam">Admin Team</a>
+        <a href="#store" id="storeNavLink" class="hidden">Obchod</a>
+        <a href="#news" id="navNews">Novinky</a>
+        <a href="#admin" id="adminNavLink" class="hidden">Admin Panel</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switch" title="Jazyk / Auto preklad SK <-> CZ">
+          <button type="button" class="lang-btn active" id="langSkBtn" onclick="setLanguage('sk')">SK</button>
+          <button type="button" class="lang-btn" id="langCzBtn" onclick="setLanguage('cz')">CZ</button>
+        </div>
+
+        <button type="button" class="icon-btn" id="themeToggleBtn" onclick="toggleUserTheme()" title="Prepnúť svetlú / tmavú tému">
+          <span id="themeIcon">☀️</span>
+        </button>
+
+        <div id="authArea" style="display:flex; gap:10px; align-items:center;"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="pill" id="heroBadge">Velocity Network • Verzia 1.21.X – 1.21.11</div>
+        <h1 class="sc-title"><span id="heroTitle">Vitajte na</span><br><span class="accent-blue" id="heroHighlight">Ortyxa Club</span></h1>
+        <p class="hero-sub" id="heroSubtitle">Moderný Minecraft network postavený na Velocity proxy so servermi Auth, Lobby, CORE a SMP.</p>
+        <div class="hero-btns">
+          <button type="button" class="btn btn-green" onclick="copyIP('primary')" id="ipPrimaryBtn">Kopírovať IP: play.ortyxa.eu</button>
+          <button type="button" class="btn btn-outline" onclick="copyIP('secondary')" id="ipSecondaryBtn">Alternatívna IP: mc.ortyxa.eu</button>
+          <a href="https://discord.gg/Kq5s2k7yWF" target="_blank" rel="noopener" class="btn btn-outline" id="discordBtn">Discord</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="servers" class="section">
+      <div class="container">
+        <h2 class="section-title sc-title" id="serversSectionTitle">Proxy & Servery</h2>
+        <div id="proxyBanner" class="proxy-card" style="margin-bottom:20px;"></div>
+        <div id="serversGrid" class="grid grid-4"></div>
+      </div>
+    </section>
+
+    <section id="team" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title sc-title" id="teamSectionTitle">Admin Team (AT)</h2>
+          <div class="filters" id="teamFilters">
+            <button type="button" class="filter-btn active" onclick="filterTeam('ALL', this)" id="fltAll">Všetci</button>
+            <button type="button" class="filter-btn" onclick="filterTeam('Vedenie', this)" id="fltLead">Vedenie</button>
+            <button type="button" class="filter-btn" onclick="filterTeam('Developeri', this)" id="fltDev">Developeri</button>
+            <button type="button" class="filter-btn" onclick="filterTeam('Moderátori', this)" id="fltMod">Moderátori</button>
+            <button type="button" class="filter-btn" onclick="filterTeam('Helperi', this)" id="fltHelp">Helperi</button>
+          </div>
+        </div>
+        <div id="teamGrid" class="grid grid-4"></div>
+      </div>
+    </section>
+
+    <section id="store" class="section hidden">
+      <div class="container">
+        <h2 class="section-title sc-title" id="storeTitle">Obchod & VIP</h2>
+        <p class="muted" id="storeSubtitle" style="margin-bottom:20px;"></p>
+        <div id="storeGrid" class="grid grid-3"></div>
+      </div>
+    </section>
+
+    <section id="news" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title sc-title" id="newsSectionTitle">Oznámenia a Novinky</h2>
+        <div id="newsList" class="stack"></div>
+      </div>
+    </section>
+
+    <section id="admin" class="section hidden">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title sc-title" id="adminHeadingTitle" style="margin-bottom:0;">Admin Panel <span class="accent-blue">— Správa celej stránky</span></h2>
+          <button type="button" class="btn btn-danger" id="resetAllBtn" onclick="resetDefaults()">Reset do default nastavení</button>
+        </div>
+
+        <div class="tabs">
+          <button type="button" class="tab-btn active" id="tabBtnServers" onclick="switchTab('tab-servers', this)">Velocity & Servery</button>
+          <button type="button" class="tab-btn" id="tabBtnSite" onclick="switchTab('tab-site', this)">Obsah & Obchod ON/OFF</button>
+          <button type="button" class="tab-btn" id="tabBtnTheme" onclick="switchTab('tab-theme', this)">Farebná téma & Jazyky</button>
+          <button type="button" class="tab-btn" id="tabBtnRoles" onclick="switchTab('tab-roles', this)">Role & Používatelia</button>
+          <button type="button" class="tab-btn" id="tabBtnTeam" onclick="switchTab('tab-team', this)">Admin Team & Novinky</button>
+        </div>
+
+        <div id="tab-servers" class="tab-pane">
+          <div class="card" style="margin-bottom:18px;">
+            <h3 class="sc-title" id="proxyAdminTitle">Velocity Nastavenia (Údržba • Auto / Manuálne • IP)</h3>
+            <div class="form-grid" style="margin-top:12px;">
+              <div class="full toggle-box toggle-red">
+                <div>
+                  <div class="card-title" id="lblProxyMaintTitle">Režim Údržby na Velocity</div>
+                  <div class="muted" id="lblProxyMaintDesc">Zapnutím nastaví stav údržby a zobrazí hlášku o nedostupnosti servera.</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="proxyMaintInput" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <label class="full"><span id="lblProxyMaintText">Text pri údržbe</span> <input id="proxyMaintTextInput" type="text" /></label>
+
+              <div class="full toggle-box toggle-blue">
+                <div>
+                  <div class="card-title" id="lblProxyAutoTitle">Automatické zisťovanie stavu a hráčov (Auto)</div>
+                  <div class="muted" id="lblProxyAutoDesc">Ak je zapnuté, systém sleduje IP:PORT priamo. Ak vypneš, použijú sa manuálne hodnoty nižšie.</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="proxyAutoInput" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <label><span id="lblProxyName">Názov Proxy</span> <input id="proxyNameInput" type="text" /></label>
+              <label><span id="lblProxyHost">IP adresa Velocity</span> <input id="proxyHostInput" type="text" /></label>
+              <label><span id="lblProxyPort">Port Velocity</span> <input id="proxyPortInput" type="number" min="1" /></label>
+              <label><span id="lblProxyManualStatus">Manuálny stav Proxy</span>
+                <select id="proxyManualStatusInput">
+                  <option value="Online">Online</option>
+                  <option value="Údržba">Údržba</option>
+                  <option value="Offline">Offline</option>
+                </select>
+              </label>
+              <label><span id="lblProxyManualPlayers">Manuálny počet hráčov</span> <input id="proxyManualPlayersInput" type="number" min="0" /></label>
+              <label><span id="lblProxyManualMax">Manuálny max počet hráčov</span> <input id="proxyManualMaxInput" type="number" min="1" /></label>
+
+              <div class="full">
+                <button type="button" class="btn btn-green" id="saveProxyBtn" onclick="saveProxySettings()">Uložiť Velocity nastavenia</button>
+                <span id="proxyMsg" class="status-online" style="margin-left:12px;"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="sc-title" id="serversAdminTitle">Servery (Auth :25568 • Lobby :25566 • CORE :25567 • SMP :25569)</h3>
+            <div id="serversEditWrap" class="grid grid-2" style="margin-top:12px;"></div>
+          </div>
+        </div>
+
+        <div id="tab-site" class="tab-pane card hidden">
+          <form onsubmit="saveSiteContent(event)" class="form-grid">
+            <div class="full toggle-box toggle-green">
+              <div>
+                <div class="card-title" id="lblStoreToggleTitle">Sekcia Obchod & VIP (Store)</div>
+                <div class="muted" id="lblStoreToggleDesc">Zapnutím sa sekcia zobrazí v menu aj na hlavnej stránke.</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="setStoreEnabled" />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <label><span id="lblSetSiteName">Názov webu</span> <input id="setSiteName" type="text" /></label>
+            <label><span id="lblSetVersion">Verzia siete</span> <input id="setVersion" type="text" /></label>
+            <label><span id="lblSetIp1">Hlavná IP</span> <input id="setIp1" type="text" /></label>
+            <label><span id="lblSetIp2">Druhá IP</span> <input id="setIp2" type="text" /></label>
+            <label><span id="lblSetDiscord">Discord odkaz</span> <input id="setDiscord" type="text" /></label>
+            <label><span id="lblSetHeroBadge">Horný badge</span> <input id="setHeroBadge" type="text" /></label>
+            <label><span id="lblSetHeroTitle">Nadpis (1. riadok)</span> <input id="setHeroTitle" type="text" /></label>
+            <label><span id="lblSetHeroHighlight">Zvýraznený nadpis</span> <input id="setHeroHighlight" type="text" /></label>
+            <label class="full"><span id="lblSetHeroSubtitle">Podnadpis</span> <textarea id="setHeroSubtitle" rows="2"></textarea></label>
+            <label><span id="lblSetStoreTitle">Názov obchodu</span> <input id="setStoreTitle" type="text" /></label>
+            <label><span id="lblSetStoreSubtitle">Podnadpis obchodu</span> <input id="setStoreSubtitle" type="text" /></label>
+            <label class="full"><span id="lblSetFooter">Pätička (Footer)</span> <input id="setFooter" type="text" /></label>
+
+            <div class="full">
+              <div class="card-title" id="lblSetStoreItems" style="margin-bottom:8px;">Položky v Obchode (JSON zoznam)</div>
+              <textarea id="setStoreItems" rows="5"></textarea>
+            </div>
+
+            <div class="full">
+              <button class="btn btn-green" id="saveSiteBtn" type="submit">Uložiť obsah stránky</button>
+              <span id="siteMsg" class="status-online" style="margin-left:12px;"></span>
+            </div>
+          </form>
+        </div>
+
+        <div id="tab-roles" class="tab-pane hidden">
+          <div class="admin-grid">
+            <div class="card">
+              <h3 class="sc-title" id="lblCreateRoleTitle">Vytvoriť novú rolu</h3>
+              <form onsubmit="addRole(event)" class="form-stack">
+                <input id="newRoleName" type="text" placeholder="Názov roly (napr. Builder)" required />
+                <label class="muted"><span id="lblRoleColor">Farba roly</span>
+                  <select id="newRoleColor">
+                    <option value="#22c55e">Zelená</option>
+                    <option value="#3b82f6">Modrá</option>
+                    <option value="#ef4444">Červená</option>
+                    <option value="#ffffff">Biela</option>
+                  </select>
+                </label>
+                <label style="display:flex; gap:8px; align-items:center; font-size:13px;">
+                  <input id="newRoleAdmin" type="checkbox" style="width:auto;" /> <span id="lblRoleAdminAccess">Prístup do Admin Panelu</span>
+                </label>
+                <button class="btn btn-green" id="addRoleBtn" type="submit">Pridať rolu</button>
+              </form>
+            </div>
+            <div class="card">
+              <h3 class="sc-title" id="lblExistingRolesTitle">Existujúce role</h3>
+              <div id="rolesListWrap" class="stack" style="margin-top:10px;"></div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:18px;">
+            <h3 class="sc-title" id="lblUsersRolesTitle">Registrovaní používatelia & priradenie rolí</h3>
+            <div id="usersTableWrap" style="overflow-x:auto;"></div>
+          </div>
+        </div>
+
+        <div id="tab-team" class="tab-pane hidden">
+          <div class="admin-grid">
+            <div class="card">
+              <h3 class="sc-title" id="lblAddTeamTitle">Pridať člena AT</h3>
+              <form onsubmit="addTeamMember(event)" class="form-stack">
+                <input id="atNick" type="text" placeholder="Minecraft nick" required />
+                <select id="atRole"></select>
+                <select id="atCat">
+                  <option>Vedenie</option>
+                  <option>Developeri</option>
+                  <option>Moderátori</option>
+                  <option>Helperi</option>
+                </select>
+                <select id="atServer">
+                  <option>ALL</option>
+                  <option>Auth</option>
+                  <option>Lobby</option>
+                  <option>CORE</option>
+                  <option>SMP</option>
+                </select>
+                <input id="atBio" type="text" placeholder="Krátky popis" />
+                <button class="btn btn-green" id="addTeamBtn" type="submit">Pridať do AT</button>
+              </form>
+            </div>
+            <div class="card">
+              <h3 class="sc-title" id="lblAddAnnTitle">Pridať oznámenie</h3>
+              <form onsubmit="addAnnouncement(event)" class="form-stack">
+                <input id="annTitle" type="text" placeholder="Nadpis oznámenia" required />
+                <select id="annServer">
+                  <option value="Velocity">Velocity (Celá sieť)</option>
+                  <option value="Auth">Auth</option>
+                  <option value="Lobby">Lobby</option>
+                  <option value="CORE">CORE</option>
+                  <option value="SMP">SMP</option>
+                </select>
+                <textarea id="annContent" rows="3" placeholder="Text oznámenia..." required></textarea>
+                <button class="btn btn-green" id="addAnnBtn" type="submit">Publikovať</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container" id="footerText">© 2026 ORTYXA CLUB (ortyxa.eu)</div>
+  </footer>
+
+  <div id="authModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="authTitle" class="sc-title">Prihlásenie</h3>
+        <button type="button" class="close-btn" onclick="closeAuth()">×</button>
+      </div>
+      <form id="authForm" class="form-stack">
+        <input id="authLogin" type="text" placeholder="Meno alebo Email" required />
+        <input id="authEmail" type="email" placeholder="Email" class="hidden" />
+        <input id="authPass" type="password" placeholder="Heslo" required />
+        <div id="authError" class="error-text"></div>
+        <button id="authSubmit" class="btn btn-green" type="submit">Prihlásiť</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

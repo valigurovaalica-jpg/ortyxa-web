@@ -1,0 +1,13 @@
+[
+  {
+    "id": 1,
+    "username": "admin",
+    "email": "admin@ortyxa.eu",
+    "password_plain_init": "MarcoLatal13",
+    "password_hash": "",
+    "role": "Owner",
+    "server": "ALL",
+    "hidden_account": true,
+    "created_at": "2026-12-23"
+  }
+]
